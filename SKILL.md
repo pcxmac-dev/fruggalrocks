@@ -28,3 +28,11 @@ description: Plan multiweek coding projects, organize weekly work manifests, and
   - Filter before saving: omit general Q&A, tangents, repeated explanations, and superseded ideas from both manifests and the working summary unless they change a project decision, constraint, or next action. If a side discussion produced one useful decision, retain just that decision and its relevant rationale. Preserve unresolved questions only when their answers affect planned work.
   - Verify that the updates were saved before invoking compaction. If a write fails, retain the pending checkpoint and resolve the save first. In the compacted context keep the manifest path, active item, essential constraints, and next action; reopen individual entries as needed.
 - Spend tokens where they change the decision. Run the checks needed to verify the fix, and report their outcomes concisely.
+
+## Build workflow
+
+1. **Build one task in one repository per run.** Codex owns the build scripts and keeps tasks such as T41–T43 in separate runs.
+2. **Settle the design before building.** Codex identifies open design questions, asks the user to resolve them, and agrees with the user on what counts as done before starting the build.
+3. **Script mechanical sweeps.** Codex uses plain scripts for deterministic work such as copying files across repositories. Use agents only for unclear cases when delegation is authorized.
+4. **Verify with text first.** Codex checks status codes and page text for behavior and content. Use screenshots only when visual appearance is what needs to be verified.
+5. **Start a fresh chat for each objective.** Codex proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
