@@ -1,0 +1,4 @@
+interface:
+  display_name: "FruggalRocks"
+  icon_small: "./assets/mascot.png"
+  icon_large: "./assets/mascot.png"
