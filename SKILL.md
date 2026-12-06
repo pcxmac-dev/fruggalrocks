@@ -42,3 +42,11 @@ Document each interface so modules can be developed and tested independently. St
 3. **Script mechanical sweeps.** Codex uses plain scripts for deterministic work such as copying files across repositories. Use agents only for unclear cases when delegation is authorized.
 4. **Verify with text first.** Codex checks status codes and page text for behavior and content. Use screenshots only when visual appearance is what needs to be verified.
 5. **Start a fresh chat for each objective.** Codex proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
+
+## Token-efficient coding and review
+
+1. **Review the diff against the intended base.** Start a PR review with the merge-base diff and a working-tree review with the staged and unstaged changes. Use the changed paths and hunks to find the behavioral changes. For a re-review, start with the delta since the last reviewed revision and revisit earlier findings that it could affect.
+2. **Keep behavioral changes easy to isolate.** Keep unrelated cleanup out of the patch. When a task needs bulk formatting, renames, or generated updates, isolate the mechanical changes where practical so the behavioral diff can be reviewed on its own. Check generated output through its inputs and regeneration, inspecting the output where correctness depends on it.
+3. **Use automated checks for mechanical review.** Run the project's formatter check, linter, or type checker when applicable. Read their diagnostics and spend manual review on behavior, compatibility, and failure paths that the checks do not cover.
+4. **Verify in increasing scope.** During iteration, rerun the smallest relevant test or check. Run the broader checks required by the repository and the change's risk before completion. Widen earlier when the change crosses module boundaries or a focused check cannot establish the behavior.
+5. **Report each root cause once.** Give each finding a location, the triggering condition, and its impact. Group repeated symptoms under their shared cause and link to representative evidence. On re-review, report new or still-open findings and summarize resolved items briefly.
