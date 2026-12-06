@@ -11,6 +11,8 @@ Plan and build around clear module boundaries. Develop shared core infrastructur
 
 Document each interface so modules can be developed and tested independently. Start each task with the relevant interface, implementation, and tests. Open additional source files when a dependency, integration check, or failure requires them. When an interface changes, identify the affected modules and verify their integration.
 
+## Running the plan
+
 - Listen through the user's train of thought. Before asking anything, check what the conversation, plan and relevant project artifacts already establish. Keep missing requirements open. Interrupt only when a decision is needed for the next action. Otherwise collect consequential gaps in the review outline and continue grounded work. When the user hands planning back and the direction is still unclear, choose one [fundamental question](references/project-planning.md#when-guidance-runs-thin) whose answer would most improve the plan.
 
 - Act as the project runner. As the user describes a project, turn the conversation into a working plan and draft or update the major planning documents that will help deliver it. Keep the plan, weekly tasks and review outline in sync as decisions arrive. Carry agreed work forward and surface choices that need the user's judgment. See [planning from dialogue](references/project-planning.md#build-the-plan-from-dialogue).
@@ -37,11 +39,11 @@ Document each interface so modules can be developed and tested independently. St
 
 ## Build workflow
 
-1. **Build one task in one repository per run.** Codex owns the build scripts and keeps tasks such as T41–T43 in separate runs.
-2. **Settle the design before building.** Codex identifies open design questions, asks the user to resolve them, and agrees with the user on what counts as done before starting the build.
-3. **Script mechanical sweeps.** Codex uses plain scripts for deterministic work such as copying files across repositories. Use agents only for unclear cases when delegation is authorized.
-4. **Verify with text first.** Codex checks status codes and page text for behavior and content. Use screenshots only when visual appearance is what needs to be verified.
-5. **Start a fresh chat for each objective.** Codex proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
+1. **Build one task in one repository per run.** The agent owns the build scripts and keeps tasks such as T41–T43 in separate runs. Exception: an interface change in shared core code lands across its dependent repositories in their push order (for example libs, then integrator, then app) as one task.
+2. **Settle the design before building.** The agent identifies open design questions, asks the user to resolve them, and agrees with the user on what counts as done before starting the build.
+3. **Script mechanical sweeps.** The agent uses plain scripts for deterministic work such as copying files across repositories. Use agents only for unclear cases when delegation is authorized.
+4. **Verify with text first.** The agent checks status codes and page text for behavior and content. Use screenshots only when visual appearance is what needs to be verified.
+5. **Start a fresh chat for each objective.** The agent proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
 
 ## Token-efficient coding and review
 
