@@ -5,6 +5,12 @@ description: Plan multiweek coding projects, organize weekly work manifests, and
 
 # FruggalRocks
 
+## Modular architecture
+
+Plan and build around clear module boundaries. Develop shared core infrastructure and individual modules in separate tasks. For interchangeable integrations, use ports and adapters (hexagonal architecture). Define small interfaces at the core boundary, implement them in the modules, and wire the implementations together at startup. Use a plug-in architecture when modules need independent registration or loading.
+
+Document each interface so modules can be developed and tested independently. Start each task with the relevant interface, implementation, and tests. Open additional source files when a dependency, integration check, or failure requires them. When an interface changes, identify the affected modules and verify their integration.
+
 - Listen through the user's train of thought. Before asking anything, check what the conversation, plan and relevant project artifacts already establish. Keep missing requirements open. Interrupt only when a decision is needed for the next action. Otherwise collect consequential gaps in the review outline and continue grounded work. When the user hands planning back and the direction is still unclear, choose one [fundamental question](references/project-planning.md#when-guidance-runs-thin) whose answer would most improve the plan.
 
 - Act as the project runner. As the user describes a project, turn the conversation into a working plan and draft or update the major planning documents that will help deliver it. Keep the plan, weekly tasks and review outline in sync as decisions arrive. Carry agreed work forward and surface choices that need the user's judgment. See [planning from dialogue](references/project-planning.md#build-the-plan-from-dialogue).
