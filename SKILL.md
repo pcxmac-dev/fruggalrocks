@@ -46,6 +46,34 @@ Document each interface so modules can be developed and tested independently. St
 4. **Verify with text first.** The agent checks status codes and page text for behavior and content. Use screenshots only when visual appearance is what needs to be verified.
 5. **Start a fresh chat for each objective.** The agent proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
 
+## Agent utilization
+
+Track each agent's work and quota from records that scripts write. Spend model tokens on reading a short summary, never on rebuilding the figures.
+
+1. **Record each run in an append-only ledger.** The dispatch wrapper appends one JSON line when a run starts and one when it ends. The agent itself writes nothing, so recording costs no model tokens. Use one file per epoch, for example `planning/ledger/<manifest-id>.jsonl`. Each line holds:
+   - `ts`, `agent`, `model`, `task`, `objective`, `run_id` (the log ID), `event` (start, end or probe);
+   - the outcome: `exit`, `duration_s`, the branch, files and lines changed;
+   - tokens as fresh input, cached input and output, plus `source` (session file, CLI or estimate).
+
+   Write `null` for a value that is unknown; never guess it. Never rewrite a past line. A correction is a new line that names the `run_id` it replaces.
+2. **Probe quotas with cheap commands, and cache the result.** For each agent, keep one probe script that reads that agent's own usage command or local session files. Examples: a CLI `usage` command, the last rate-limit record in a session log, the harness's usage meter.
+   - Each probe appends a `probe` line with `used_pct`, `window` (five-hour or weekly) and `resets_at`.
+   - Reuse a probe younger than a set age, for example one hour. Probe again at task end, before a dispatch, and near a reset.
+   - When an agent has no command-line probe, record the figure the user reads out, with `source: user`.
+3. **Read one summary, not the raw records.** One script reads the ledger and the latest probes and prints a fixed table of at most about 20 lines. Load only that output into context. Per agent it shows:
+   - used %, the reset time, and pace: used % against the share of the window already gone;
+   - runs, failures and lines this epoch;
+   - the queued tasks that suit it.
+
+   Open the raw ledger only to trace a figure that looks wrong.
+4. **Route by pace.** Pace gap = elapsed share of the window minus used share.
+   - The next fitting task goes to the agent furthest behind pace, with priority to agents whose reset is closest.
+   - Hold work back from an agent that is ahead of pace or near its short-window limit.
+   - Record the routing reason in the dispatch line, so the weekly report can judge it.
+5. **Make handoffs machine-readable.** Each worker's report ends with a fixed footer: agent, task, run ID, exit, duration, files and lines changed, and tokens if the agent knows them. The wrapper parses the footer into the ledger. A missing footer is recorded as `null`, never inferred from the prose.
+6. **Snapshot at each epoch review.** At rollover, save the summary script's output beside the manifest. It becomes the review outline's utilization entry and the weekly scorecard's input. Older ledgers stay as they are; the snapshot is enough for later comparison.
+7. **Keep the records local and clean.** Usage data stays on disk. The ledger follows the path rule above and holds no prompts, secrets or account identifiers: only agent names, counts and times.
+
 ## Token-efficient coding and review
 
 1. **Review the diff against the intended base.** Start a PR review with the merge-base diff and a working-tree review with the staged and unstaged changes. Use the changed paths and hunks to find the behavioral changes. For a re-review, start with the delta since the last reviewed revision and revisit earlier findings that it could affect.
