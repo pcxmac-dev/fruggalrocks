@@ -73,6 +73,14 @@ Track each agent's work and quota from records that scripts write. Spend model t
 5. **Make handoffs machine-readable.** Each worker's report ends with a fixed footer: agent, task, run ID, exit, duration, files and lines changed, and tokens if the agent knows them. The wrapper parses the footer into the ledger. A missing footer is recorded as `null`, never inferred from the prose.
 6. **Snapshot at each epoch review.** At rollover, save the summary script's output beside the manifest. It becomes the review outline's utilization entry and the weekly scorecard's input. Older ledgers stay as they are; the snapshot is enough for later comparison.
 7. **Keep the records local and clean.** Usage data stays on disk. The ledger follows the path rule above and holds no prompts, secrets or account identifiers: only agent names, counts and times.
+8. **Keep every agent's CLI current, once a day.** At the start of each new day, or when an agent's last check is 24 hours old, check every agent's CLI for a newer version. Install it when it is newer. One script does this, so it costs no model tokens. Call it at the first task of the day and from each dispatch wrapper, for that wrapper's agent only.
+   - Compare the installed version (`--version`) with the newest stable release from the CLI's own channel. The channel may be the package registry, the vendor's check-only command, or its self-updater. Never install a pre-release unless the user asks for one.
+   - Install in place, where the CLI already lives. Then verify with `--version`.
+   - Skip a CLI whose binary is running. Running jobs keep their version. A skipped or failed check does not count as that day's check, so the next run retries it.
+   - Leave alone any CLI that an app bundles and updates itself.
+   - Append one line per agent to an append-only state file: installed version, newest version, the action taken (current, updated, skipped or failed) and the version after. That line is also the once-a-day gate.
+   - Note each update in the manifest. When a new version adds models, efforts, service tiers or a larger context window, read the CLI's model catalog and update the dispatch defaults.
+   - Leave to the user any update that needs admin rights, a password or a sign-in.
 
 ## Token-efficient coding and review
 
