@@ -79,7 +79,7 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 - Several projects can run at once, each on its own plane. Keep their plans, dates and scores apart.
 - A codebase shared by several projects (often a library) is one tree with one spec and one version line. It appears in each plane that uses it; a version made for one project is visible to all.
 - Planes intersect where one project needs a shared tree, or another project's tree, at a version by a date. Treat it as an ordinary intersection, labelled with both projects. A date change on a shared tree is flagged in every plane it touches.
-- A singleton codebase, worked on outside any project, is a one-tree plane: its own spec, interval timeline and dates, intersecting other planes where they use it.
+- FruggalRocks runs projects only. Singleton or non-project code is out of scope: its author follows up on and orchestrates it. Show such a codebase only as an outside tree where a project depends on it.
 - Rank work across planes by the user's priority project first, then by the earliest intersection at risk.
 
 ## Open, update and close an epoch
