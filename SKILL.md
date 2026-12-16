@@ -79,6 +79,10 @@ Document each interface so modules can be developed and tested independently. St
   3. at the plan time the orchestrator plans every dependency needed for the day's tasks, from codebase priority, current time estimates and the owner's emphasis;
   4. the morning brief presents the findings, the plan and questions;
   5. at the push time the orchestrator dispatches the day's key objectives; the heartbeat keeps work moving after that.
+- **Reviewer.** An agent other than the coder reviews each change against its spec and tests before it lands.
+- **Risk.** Keeps a risk register: each risk with an owner, likelihood, effect on dates and intersections, and its response. The coordinator updates it after each audit.
+- **Change control.** Logs every change to scope, spec, dates or baseline: what, why, effect on intersections, and the owner's approval. First targets never change.
+- **Release.** Takes a releasable (even SUB) version public: required dependencies only, licences checked, notes and tag, with the owner's yes.
 - **Worker.** Take a brief, do only that, and report back for the supervisor to verify. Use your own allotment to the same standard.
 
 ## Agent utilization
