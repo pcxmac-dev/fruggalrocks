@@ -13,6 +13,9 @@ Each stage appends one line with an `event` and an ISO 8601 timestamp with time 
 | `finished` | dispatch wrapper | the worker exits; holds the exit code and footer |
 | `verified` | verify script | the supervisor records its verdict |
 | `landed` / `dropped` | landing script | the commits land, or the job is abandoned |
+| `reopened` | verify or landing script | landed work later fails; names the `run_id` it reopens |
+
+These names are canonical. Older records using `start` and `end` are read as `started` and `finished`; never rewrite them, and never count a run twice when both forms appear.
 
 The job record, joined by `task` and `run_id`, holds:
 
@@ -36,13 +39,17 @@ These figures come from `git diff --numstat <base>..<landed commits>`, run by th
 
 ## Derived figures (computed by the report script only)
 
-The weekly agent report shows these per agent, per day and per week:
+The weekly agent report shows these per agent, per day and per week, headline first:
 
-- landed lines per hour (of `active_s`, or of `wall_s` when active time is unknown) and per quota % used;
-- jobs per day;
+- accepted outcomes, blocked work, and cost per accepted task including failed attempts (runs are joined by objective; an unfinished objective shows spend to date);
+- lead time: dispatched to landed (median and worst);
+- change failure rate: `reopened` ÷ landed; recovery time: reopened to re-landed;
+- landing frequency and jobs per day;
 - first-pass acceptance rate: landed jobs with zero rework rounds ÷ landed jobs;
-- rework rate: rework rounds ÷ jobs verified;
-- time from dispatch to land (median and worst);
-- quota used vs the linear line, and whether the 98% minimum was met for the day, week and allotment window.
+- rework rate: rework rounds ÷ jobs verified (investigate a rising rate before adding workers);
+- spend against cap, prepaid and metered apart, with the epoch-end forecast;
+- estimate error: days early or late against first targets;
+- quota used vs the linear line, and whether the 98% minimum was met for the day, week and allotment window;
+- diagnostics: landed lines per hour (of `active_s`, or `wall_s` when unknown) and per quota % used.
 
 The supervisor reads only this summary. Open the raw lines only to trace a figure that looks wrong.

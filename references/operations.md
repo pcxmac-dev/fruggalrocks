@@ -1,0 +1,40 @@
+# Operations
+
+Rules moved out of SKILL.md to keep every session's context small. Load this file when a task touches module design, logs, checkpoints or agent CLIs.
+
+## Modular architecture
+
+Plan and build around clear module boundaries. Develop shared core infrastructure and individual modules in separate tasks. For interchangeable integrations, use ports and adapters (hexagonal architecture): small interfaces at the core boundary, implemented in the modules and wired together at startup. Use a plug-in architecture when modules need independent registration or loading.
+
+Document each interface so modules can be developed and tested independently. Start each task with the relevant interface, implementation and tests. Open more source files only when a dependency, integration check or failure requires them. When an interface changes, identify the affected modules and verify their integration.
+
+## Logs and paths
+
+- Show only project locations in software logs. Format each path from its owning project root (for example `src/parser.py:42`). Resolve relative paths first so `..` cannot expose an ancestor. Replace locations outside the project with `[external path]`. Apply this before displaying, saving or exporting logs, including paths inside messages, structured fields, stack traces and captured output.
+- Keep every task log on disk: successes, failures, retries and worker logs. Apply the path rule at capture and keep the full output before display truncation. Keep logs through compaction, task closure and epoch rollover. Label a log partial when the tool exposed only part of the output.
+- Index each log under its task in the originating manifest as `Manifest : Objective : Task : Log ID`, optionally with a short description and a relative link. Use the most specific objective and a portable filename on disk. Keep durable existing log locations; otherwise use `planning/logs/<manifest-id>/<task-id>/`.
+- Give each new log, and each new attempt, a stable project-wide unique ID (for example UUIDv4). Keep existing IDs and links. When a task moves, carry its log links forward. Worker handoffs return the outcome and tagged links; load excerpts on demand.
+
+## Checkpoints before compaction
+
+Persist manifest updates before each compaction, using the project's convention or dated files under `planning/` named for the period start. Merge by issue link or task title so repeated checkpoints keep human edits and avoid duplicates.
+
+- Current period: progress, new work needed for the period's objectives, the active item, changed paths, checks and outcomes, blockers, failed approaches worth remembering, and the next action.
+- Next period: deferred work and follow-ups as candidates, with why each might matter and any dependency.
+- Rules and context: decisions, constraints, acceptance criteria, rationale, open questions and evidence that affect delivery. Merge cross-week changes into the plan and link them. Label proposals and inferences.
+- Filter: omit general Q&A, tangents, repeats and superseded ideas unless they change a decision, constraint or next action.
+- Verify the save before compacting. If a write fails, keep the pending checkpoint and fix the save first. The compacted context keeps the manifest path, active item, essential constraints and next action.
+
+## Agent CLIs: update and pin
+
+Once a day (first task of the day, and from each dispatch wrapper for its own agent), one script checks every agent's CLI for a newer stable release. It costs no model tokens.
+
+- Compare `--version` with the newest stable release from the CLI's own channel (package registry, vendor check command or self-updater). No pre-releases unless the owner asks.
+- Before installing, record the current version as the pin. Install in place and verify with `--version`. If the next dispatch with the new version fails where the old one worked, roll back to the pin and log it as a risk trigger.
+- Skip a CLI whose binary is running; a skipped or failed check does not count, so the next run retries. Leave app-bundled CLIs alone. Leave updates that need admin rights, a password or a sign-in to the owner.
+- Append one line per agent to an append-only state file: installed, newest, pinned, action (current, updated, skipped, failed, rolled back) and version after. That line is also the once-a-day gate.
+- Note each update in the manifest. When a version adds models, efforts, tiers or a larger context window, read the model catalog and update the dispatch defaults.
+
+## Forest plot tool
+
+A forest plot viewer, when built, shows for a clicked version: what it adds since the last one, its date, its requirements (met or unmet) and its dependencies. This is the tool's spec, not runner guidance.
