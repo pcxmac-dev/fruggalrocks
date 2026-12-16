@@ -70,6 +70,7 @@ Document each interface so modules can be developed and tested independently. St
   3. makes estimates more accurate, comparing past estimates with actual landing dates and what was accomplished, and corrects the method;
   4. suggests ways to save time: reordering, merging or cutting work, and better agent routing;
   5. updates timelines, specs and goals on the forest and records what changed and why.
+  6. suggests each project's schedule: when the auditor, morning brief, coordinator and heartbeat run, and at which epoch, fitted to the user's day and agents' quota resets. The user accepts or changes it.
   The orchestrator merges the panel's views and presents the user one set of questions and proposals.
 - **Worker.** Take a brief, do only that, and report back for the supervisor to verify. Use your own allotment to the same standard.
 
