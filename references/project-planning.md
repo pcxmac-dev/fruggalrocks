@@ -62,6 +62,12 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 - An intersection links two trees: one must reach a version by a date for the other.
 - Place each new idea where it meets existing trees.
 - Map plans, objectives and milestones onto trees and intersections.
+- Draw each tree as a labelled box with its timeline running right. Versions are nodes on it: solid before the latest landed node, dashed after.
+- Every version node is a snapshot of the tree's evolving spec (one spec file per tree, each item tagged with the version that delivers it) and needs a target date. Flag a missing date; never guess one.
+- Every intersection starts from an exact provider version, ends at the consumer's feature, names the spec item it relies on and has its own date. Intersections define requirements: a provider version's requirements are its incoming links. Flag unmet requirements and links due before their provider.
+- Clicking a version shows what it adds since the last one, its date, its requirements (met or unmet) and its dependencies.
+- Prompt the user for ideas per tree, write them as the next version's spec items, and estimate the date from agent availability (quota left, open tasks, measured cost per landed task). Let the user accept or move it; keep the first target.
+- Score delivery by days early or late against each version's first target. Estimate honestly; never pad dates.
 - When the user names a priority tree, focus on it reaching its intersections on time. Start the trees that meet it early enough to be ready.
 
 ## Open, update and close an epoch
