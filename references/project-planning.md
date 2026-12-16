@@ -26,6 +26,8 @@ Ask one at a natural handoff if the answer is needed now, or put it under the re
 ## Start the plan
 
 
+At project creation, before any task is dispatched, spec the project's timeline at each interval it will use (day, week, month, quarter as fits): the epoch length and start, what each interval delivers, which version nodes and intersections fall in it, and the schedule of auditor, brief, coordinator and heartbeat. A project without an interval timeline is not started.
+
 Record the purpose, measurable success criteria, scope boundaries, decision owner, delivery constraints, and known assumptions. Mark unknowns explicitly. Break scope into verifiable deliverables. Give each a stable identifier, acceptance criteria, an acceptance owner when known, and a link to its evidence. A milestone marks an event such as acceptance or release.
 
 | Deliverable ID and outcome | Acceptance evidence and owner | Milestone | Predecessors | Approved target | Current forecast or actual |
