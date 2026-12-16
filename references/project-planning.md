@@ -68,6 +68,7 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 - Clicking a version shows what it adds since the last one, its date, its requirements (met or unmet) and its dependencies.
 - Prompt the user for ideas per tree, write them as the next version's spec items, and estimate the date from agent availability (quota left, open tasks, measured cost per landed task). Let the user accept or move it; keep the first target.
 - Score delivery by days early or late against each version's first target. Estimate honestly; never pad dates.
+- A timeline is drawn over any epoch: day, week, month, quarter or year. The forest can be viewed at each scale (time ticks, grouping of nodes and the epoch's manifest change with it); the default is the project's epoch.
 - When the user names a priority tree, focus on it reaching its intersections on time. Start the trees that meet it early enough to be ready.
 
 ### Scopes
