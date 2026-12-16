@@ -59,6 +59,13 @@ Document each interface so modules can be developed and tested independently. St
   3. the best-value work on trees still in development (odd SUB), by measured cost and value per agent.
 
   Record what was dispatched and why. Never idle just because nobody asked.
+- **Coordinator.** A panel of agents (the orchestrator plus at least one other, for example Codex, Grok or Gemini-AG, each giving an independent view) run after every audit or review. It:
+  1. actively seeks clarification on project goals, asking the user at once with clear choices;
+  2. runs the spec loop: prompts for ideas, writes them as the next version's spec items, estimates the date and gets the user's accept or change;
+  3. makes estimates more accurate, comparing past estimates with actual landing dates and what was accomplished, and corrects the method;
+  4. suggests ways to save time: reordering, merging or cutting work, and better agent routing;
+  5. updates timelines, specs and goals on the forest and records what changed and why.
+  The orchestrator merges the panel's views and presents the user one set of questions and proposals.
 - **Worker.** Take a brief, do only that, and report back for the supervisor to verify. Use your own allotment to the same standard.
 
 ## Agent utilization
