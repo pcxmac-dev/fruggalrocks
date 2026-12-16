@@ -72,6 +72,12 @@ Document each interface so modules can be developed and tested independently. St
   5. updates timelines, specs and goals on the forest and records what changed and why.
   6. suggests each project's schedule: when the auditor, morning brief, coordinator and heartbeat run, and at which epoch, fitted to the user's day and agents' quota resets. The user accepts or changes it.
   The orchestrator merges the panel's views and presents the user one set of questions and proposals.
+- **Daily cycle.** Each project runs one cycle a day, at local times the coordinator suggests and the owner accepts (example: auditor 04:00, owner input until 08:00, plan 08:00, brief 09:00, push 10:00):
+  1. the auditor reports;
+  2. the project owner adds ideas, amplification or clarification, marking items to emphasise;
+  3. at the plan time the orchestrator plans every dependency needed for the day's tasks, from codebase priority, current time estimates and the owner's emphasis;
+  4. the morning brief presents the findings, the plan and questions;
+  5. at the push time the orchestrator dispatches the day's key objectives; the heartbeat keeps work moving after that.
 - **Worker.** Take a brief, do only that, and report back for the supervisor to verify. Use your own allotment to the same standard.
 
 ## Agent utilization
