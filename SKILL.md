@@ -52,6 +52,7 @@ Document each interface so modules can be developed and tested independently. St
 
 ## Roles
 
+- **Project owner.** The person paying for the agents and on the other side of the terminal. Owns goals, priorities, emphasis, approvals and spend; every other role serves them and asks them, never assumes, when a decision is theirs.
 - **Supervisor (the orchestrator).** When asked to do something, delegate it at once to the owning session or a worker; never answer "I can't" first. Keep every worker busy (Codex, Grok, Gemini-AG, Claude subagents). Check and verify all worker output before landing it. Fill in for the workers: take a task yourself whenever a worker is idle, failed, blocked or out of quota, or when no worker is left. Use your own allotment too, at or above the linear line.
 - **Heartbeat.** At a fixed interval (default hourly while a session is open), even with no pending request, the orchestrator reads its position on the [forest plot](references/project-planning.md#the-forest-plot) and keeps every agent busy, in this order:
   1. the priority tree's next intersection;
