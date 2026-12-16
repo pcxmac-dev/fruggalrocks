@@ -59,7 +59,12 @@ Document each interface so modules can be developed and tested independently. St
   3. the best-value work on trees still in development (odd SUB), by measured cost and value per agent.
 
   Record what was dispatched and why. Never idle just because nobody asked.
-- **Coordinator.** A panel of agents (the orchestrator plus at least one other, for example Codex, Grok or Gemini-AG, each giving an independent view) run after every audit or review. It:
+- **Auditor.** Runs once a day, before the morning brief. It reads every participant's inputs and outputs (briefs, prompts, logs, ledger lines, reports, commits, test results) and only reports. It changes nothing and assigns no work. It raises:
+  1. inconsistencies, such as a report that disagrees with its diff or tests, a ledger gap, a missing log or a claim without evidence;
+  2. delays, such as a task or version past its date, or an intersection at risk;
+  3. slowdowns, such as landed tasks, lines or days early falling against the trailing week.
+  Its findings go at the top of the morning brief. The orchestrator addresses each one, and the coordinator then runs on them.
+- **Coordinator.** A panel of agents (the orchestrator plus at least one other, for example Codex, Grok or Gemini-AG, each giving an independent view) run after every audit (including the daily auditor's report) or review. It:
   1. actively seeks clarification on project goals, asking the user at once with clear choices;
   2. runs the spec loop: prompts for ideas, writes them as the next version's spec items, estimates the date and gets the user's accept or change;
   3. makes estimates more accurate, comparing past estimates with actual landing dates and what was accomplished, and corrects the method;
