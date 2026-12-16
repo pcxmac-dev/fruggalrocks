@@ -70,6 +70,14 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 - Score delivery by days early or late against each version's first target. Estimate honestly; never pad dates.
 - When the user names a priority tree, focus on it reaching its intersections on time. Start the trees that meet it early enough to be ready.
 
+### Scopes
+
+- A project is one plane: its own forest of codebases (apps, plugins, shared libraries) converging on its intersections, with its own plan, manifests and priority tree.
+- Several projects can run at once, each on its own plane. Keep their plans, dates and scores apart.
+- A codebase shared by several projects (often a library) is one tree with one spec and one version line. It appears in each plane that uses it; a version made for one project is visible to all.
+- Planes intersect where one project needs a shared tree, or another project's tree, at a version by a date. Treat it as an ordinary intersection, labelled with both projects. A date change on a shared tree is flagged in every plane it touches.
+- Rank work across planes by the user's priority project first, then by the earliest intersection at risk.
+
 ## Open, update and close an epoch
 
 At opening, select ready work that fits available capacity and advances the next milestone. Include the epoch dates and objective. A compact manifest row can read:
