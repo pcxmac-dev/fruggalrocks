@@ -49,7 +49,7 @@ The weekly agent report shows these per agent, per day and per week, headline fi
 - rework rate: rework rounds ÷ jobs verified (investigate a rising rate before adding workers);
 - spend against cap, prepaid and metered apart, with the epoch-end forecast;
 - estimate error: days early or late against first targets;
-- quota used vs the linear line, and whether the 98% minimum was met for the day, week and allotment window;
+- quota used, and whether the 98% target was reached by the end of the day, week and allotment window;
 - diagnostics: landed lines per hour (of `active_s`, or `wall_s` when unknown) and per quota % used.
 
 The supervisor reads only this summary. Open the raw lines only to trace a figure that looks wrong.

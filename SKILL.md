@@ -40,7 +40,7 @@ Who does what. When things run and what each register holds are in [Cadence and 
 - **Supervisor (the orchestrator).** Delegates each request at once to the owning session or a worker; if there is a real blocker, says so in the same message. Keeps every worker busy (Codex, Grok, Gemini-AG, Claude subagents), clears their blockers (missing access, unclear brief, broken tool) before re-dispatching, and verifies all worker output before landing. Takes a task itself when a worker is idle, failed, blocked or out of quota, or none is left; then another agent reviews it and runs the undo-the-fix check. Uses its own allotment at or above the linear line. Holds the risk, change and release registers.
 - **Heartbeat.** Hourly while a session is open, the summary script checks pace and the [forest plot](references/project-planning.md#the-forest-plot). A model turn runs only when it shows an idle or behind-pace agent or an intersection at risk; it then dispatches in this order: the priority tree's next intersection; trees that meet it soon; best-value work on trees in development (odd SUB). Record what was dispatched and why.
 - **Auditor.** Daily, before the morning brief. Reads every participant's inputs and outputs and only reports: inconsistencies (a report disagreeing with its diff, ledger gaps, claims without evidence), delays (work past its date, intersections at risk), slowdowns (accepted tasks or days early falling against the trailing week) and the largest waste (rework, waiting on the owner, re-read context, duplicate dispatch, unrequested code). Findings go at the top of the brief; it also checks the registers.
-- **Coordinator.** A panel (the orchestrator plus at least one other agent, each giving an independent view) runs after every audit or review. It:
+- **Coordinator.** A panel (the orchestrator plus at least one other agent, each giving an independent view) runs at least after every audit; any other role may also invoke it (for example after a review or a dispute). It:
   1. collects questions on goals with clear choices: blocking ones go to the owner at once, the rest to the brief or review outline;
   2. runs the spec loop: ideas become the next version's spec items, dated by forecast, accepted or changed by the owner;
   3. compares estimates with actuals and corrects the method;
@@ -52,7 +52,7 @@ Who does what. When things run and what each register holds are in [Cadence and 
 
 ## Agent utilization
 
-**Hard rule: every agent, supervisor included, reaches at least 98% of its allotment per day, per week and per allotment window (for example a five-hour window), tracked against the linear line from 100% remaining at the reset to 0% at the next.** When an agent falls behind, route it work at once; when no worker can take it, the supervisor fills in. Work dispatched to meet the rule still needs an objective and acceptance criteria.
+**Target: every agent, supervisor included, reaches its utilization target (98%) by the end of each allotment period (day, week, and window such as five hours), not on a fixed line during it.** (Under review with the owner; revisit after AITOP gives live measures.) When an agent falls behind, route it work at once; when no worker can take it, the supervisor fills in. Work dispatched to meet the rule still needs an objective and acceptance criteria.
 
 Scripts write the records; the model reads only a short summary. Fields and figures are in [Agent job logs](references/agent-job-logs.md).
 
