@@ -45,6 +45,25 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 3. Calculate the earliest feasible finish from predecessor finishes and activity durations. For a committed deadline, work backward to identify the latest feasible starts. Flag the chain controlling the finish and activities with little scheduling slack. Recheck after resolving resource conflicts.
 4. Compare forecasts with targets. If a milestone is at risk, record the cause, impact and options. Follow the project's existing decision process for changes to approved scope, schedule or cost.
 
+## Versions
+
+- Every module uses MAJOR.MINOR.SUB.REVISION.
+- 1.0 means fully functional. A new major may be completely different code.
+- A minor marks an intersection: a state another module depends on.
+- An even SUB is correct, stable and releasable. An odd SUB is development (alpha or beta).
+- REVISION is the build number. Example: 1.0.0.<build> is the first public release.
+- Publish only releasable code: 1.0 or later, with an even SUB. Keep everything below that private, even code that is a priority.
+- Put a release's required dependencies alongside it. Optional plug-ins stay private until each reaches its own 1.0.
+
+## The forest plot
+
+- The roadmap is a forest or intersection plot. Time runs on one axis; modules (apps, plugins, frameworks, libraries) sit on the other.
+- Each module is a tree, born at a date, with a size.
+- An intersection links two trees: one must reach a version by a date for the other.
+- Place each new idea where it meets existing trees.
+- Map plans, objectives and milestones onto trees and intersections.
+- When the user names a priority tree, focus on it reaching its intersections on time. Start the trees that meet it early enough to be ready.
+
 ## Open, update and close an epoch
 
 At opening, select ready work that fits available capacity and advances the next milestone. Include the epoch dates and objective. A compact manifest row can read:

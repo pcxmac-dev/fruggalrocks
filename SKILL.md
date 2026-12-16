@@ -21,6 +21,7 @@ Document each interface so modules can be developed and tested independently. St
 - Follow up on every objective through an asynchronous review outline. At epoch review, present one numbered heading per open objective using its stable ID and a short title. Under it, use short bullets for progress and evidence, the specific revision or acceptance question, and any decision that blocks a task. Update the same item when the objective becomes ready for acceptance. The user can answer any subset by ID, in any order. Record answers, carry unanswered items forward, and continue independent work. Apply requested revisions to the plan and linked tasks, then return the revised result under the same ID.
 - Nest objectives when a larger outcome has parts worth planning or reviewing separately. Give each child its own stable ID, parent link and success criteria. Attach tasks to the most specific applicable objective. Indent child objectives beneath their parent in the review outline and summarize how their progress affects the parent. Simple objectives can contain tasks directly.
 - When establishing a plan, building a timeline, rolling over an epoch or revising a milestone, use [Project planning](references/project-planning.md).
+- Version every module MAJOR.MINOR.SUB.REVISION and plan on the forest plot: each module a tree, intersections where one needs another at a version by a date. See [versions](references/project-planning.md#versions) and [the forest plot](references/project-planning.md#the-forest-plot).
 - During an active task, use as much of the usable context window as the immediate work requires. At each task completion, check that context's usage before starting the next task. If usage exceeds 15% of its usable window, immediately save and verify the checkpoint below, then invoke native compaction with a target of 10% or less. At or below 15%, continue without threshold-triggered compaction. Use the harness’s context meter when available and label estimates as approximate. If compaction is manual, surface the saved checkpoint and request compaction once.
 - Retain what the next action needs, what will verify it, and what prevents a known mistake: the active objective and task, relevant constraints and code, acceptance criteria, and unresolved failures. Link back to the manifest and full logs for the rest. If essential context exceeds the target, keep it and wait for meaningful new material before compacting again.
 - Start from the reported symptom, failing test, or entry point. Search for paths and symbols first. Read the relevant functions and callers, widening the search when evidence is missing.
@@ -44,9 +45,25 @@ Document each interface so modules can be developed and tested independently. St
 2. **Settle the design before building.** The agent identifies open design questions, asks the user to resolve them, and agrees with the user on what counts as done before starting the build.
 3. **Script mechanical sweeps.** The agent uses plain scripts for deterministic work such as copying files across repositories. Use agents only for unclear cases when delegation is authorized.
 4. **Verify with text first.** The agent checks status codes and page text for behavior and content. Use screenshots only when visual appearance is what needs to be verified.
-5. **Start a fresh chat for each objective.** The agent proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
+5. **Make every pass honest.** Every brief says: "No pass may be kept by test-specific code; a fix that is undone must fail its test." Before landing, the supervisor undoes the fix and confirms its test fails. Tests start no processes and use no network.
+6. **Credit the coder.** Commits carry a `Coded-By: <agent>` trailer when a worker wrote the change. Land code locally as fast-forwards; push only on the user's say-so.
+7. **Collect metrics as a by-product.** Measure tokens, time, landed lines, tests added and quota per agent from data the work already produces. Never spend a run just to measure. Report cost per landed task and per landed line.
+8. **Start a fresh chat for each objective.** The agent proposes a card with a short brief for each new objective. The user clicks the card to start the chat.
+
+## Roles
+
+- **Supervisor (the orchestrator).** When asked to do something, delegate it at once to the owning session or a worker; never answer "I can't" first. Keep every worker busy (Codex, Grok, Gemini-AG, Claude subagents). Check and verify all worker output before landing it. Fill in for the workers: take a task yourself whenever a worker is idle, failed, blocked or out of quota, or when no worker is left. Use your own allotment too, at or above the linear line.
+- **Heartbeat.** At a fixed interval (default hourly while a session is open), even with no pending request, the orchestrator reads its position on the [forest plot](references/project-planning.md#the-forest-plot) and keeps every agent busy, in this order:
+  1. the priority tree's next intersection;
+  2. trees that meet it soon;
+  3. the best-value work on trees still in development (odd SUB), by measured cost and value per agent.
+
+  Record what was dispatched and why. Never idle just because nobody asked.
+- **Worker.** Take a brief, do only that, and report back for the supervisor to verify. Use your own allotment to the same standard.
 
 ## Agent utilization
+
+**Hard rule: every agent, supervisor included, reaches at least 98% of its allotment per day, per week and per allotment window (for example a five-hour window), tracked against the linear line from 100% remaining at the reset to 0% at the next.** When an agent falls behind, route it work at once; when no worker can take it, the supervisor fills in.
 
 Track each agent's work and quota from records that scripts write. Spend model tokens on reading a short summary, never on rebuilding the figures.
 
@@ -54,6 +71,8 @@ Track each agent's work and quota from records that scripts write. Spend model t
    - `ts`, `agent`, `model`, `task`, `objective`, `run_id` (the log ID), `event` (start, end or probe);
    - the outcome: `exit`, `duration_s`, the branch, files and lines changed;
    - tokens as fresh input, cached input and output, plus `source` (session file, CLI or estimate).
+
+   Every job a worker receives gets this record, with job lines at each stage: dispatched, started, finished, verified, landed. Each line has an ISO timestamp with time zone. The job record holds wall and active time, the allotment reading before and after, role, effort, outcome, rework rounds and the supervisor's verdict. A coding job adds lines coded from `git diff --numstat` of its landed commits. Only verified, landed lines count; lockfiles, generated and vendored files are excluded. The fields and the derived figures are in [Agent job logs](references/agent-job-logs.md).
 
    Write `null` for a value that is unknown; never guess it. Never rewrite a past line. A correction is a new line that names the `run_id` it replaces.
 2. **Probe quotas with cheap commands, and cache the result.** For each agent, keep one probe script that reads that agent's own usage command or local session files. Examples: a CLI `usage` command, the last rate-limit record in a session log, the harness's usage meter.
@@ -65,12 +84,12 @@ Track each agent's work and quota from records that scripts write. Spend model t
    - runs, failures and lines this epoch;
    - the queued tasks that suit it.
 
-   Open the raw ledger only to trace a figure that looks wrong.
+   Open the raw ledger only to trace a figure that looks wrong. The weekly agent report adds the efficiency and productivity figures per agent, per day and per week. The supervisor reads only that summary.
 4. **Route by pace.** Pace gap = elapsed share of the window minus used share.
    - The next fitting task goes to the agent furthest behind pace, with priority to agents whose reset is closest.
    - Hold work back from an agent that is ahead of pace or near its short-window limit.
    - Record the routing reason in the dispatch line, so the weekly report can judge it.
-5. **Make handoffs machine-readable.** Each worker's report ends with a fixed footer: agent, task, run ID, exit, duration, files and lines changed, and tokens if the agent knows them. The wrapper parses the footer into the ledger. A missing footer is recorded as `null`, never inferred from the prose.
+5. **Make handoffs machine-readable.** Each worker's report ends with a fixed footer: agent, task, run ID, exit, duration, files and lines changed, and tokens if the agent knows them. The wrapper parses the footer into the ledger. A missing footer is recorded as `null`, never inferred from the prose. Footer line counts are the worker's own claim; only the landing script's count of verified, landed lines counts as lines coded.
 6. **Snapshot at each epoch review.** At rollover, save the summary script's output beside the manifest. It becomes the review outline's utilization entry and the weekly scorecard's input. Older ledgers stay as they are; the snapshot is enough for later comparison.
 7. **Keep the records local and clean.** Usage data stays on disk. The ledger follows the path rule above and holds no prompts, secrets or account identifiers: only agent names, counts and times.
 8. **Keep every agent's CLI current, once a day.** At the start of each new day, or when an agent's last check is 24 hours old, check every agent's CLI for a newer version. Install it when it is newer. One script does this, so it costs no model tokens. Call it at the first task of the day and from each dispatch wrapper, for that wrapper's agent only.
