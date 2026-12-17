@@ -25,6 +25,16 @@ Persist manifest updates before each compaction, using the project's convention 
 - Filter: omit general Q&A, tangents, repeats and superseded ideas unless they change a decision, constraint or next action.
 - Verify the save before compacting. If a write fails, keep the pending checkpoint and fix the save first. The compacted context keeps the manifest path, active item, essential constraints and next action.
 
+## Enrolling an agent
+
+A new agent (a coder, reviewer or auditor) is enrolled before it gets project work, so that it is accounted for everywhere and starts with accurate framing. Keep a project checklist (for example `agents/ENROLL.md`) and tick every item:
+
+1. **Owner decisions.** The owner names the agent, its role, the model and effort, and where it may run (provider routing, data collection off). Access and billing are the owner's: a subscription sign-in or an API key the owner sets in the environment. The runner never sees, prints, logs or commits a key. The harness licence fits the project's licence rules.
+2. **Harness.** Install the CLI for the user only and add it to the daily update check. Write a dispatch wrapper from the existing pattern: its own worktree and branch, the rules pointer and agent footer in the prompt, run-ledger start and end, log sanitizing, and an acceptance check. Give it least access: an allow-list or edits only, no web, no root, no commits, no pushes. A run whose model calls all failed must exit non-zero, because some CLIs exit 0. Add a usage probe (quota percentage or dollar balance) and a per-run cost line.
+3. **Framing.** Add a role entry to the agents' rules file (what it may and may not do, and how its work is credited), a profile, a feedback log, and any brief rules it needs beyond the standard ones.
+4. **Accounting.** Add the agent to every report, scorecard, brief and utilization target. Add a test that the brief shows it. Update the runner's memory.
+5. **Trial.** Give it one small, well-specified task with an undo check, reviewed by the orchestrator. Log each failure and fix its root cause in the wrapper or briefs. A passed trial lands with credit; only then does the agent join the heartbeat's dispatch order.
+
 ## Agent CLIs: update and pin
 
 Once a day (first task of the day, and from each dispatch wrapper for its own agent), one script checks every agent's CLI for a newer stable release. It costs no model tokens.
