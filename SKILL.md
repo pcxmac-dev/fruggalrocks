@@ -52,7 +52,7 @@ Who does what. When things run and what each register holds are in [Cadence and 
 
 ## Agent utilization
 
-**Target: every agent, supervisor included, reaches its utilization target (98%) by the end of each allotment period (day, week, and window such as five hours), not on a fixed line during it.** (Under review with the owner; revisit after AITOP gives live measures.) When an agent falls behind, route it work at once; when no worker can take it, the supervisor fills in. Work dispatched to meet the rule still needs an objective and acceptance criteria.
+**Target: every agent, supervisor included, reaches its utilization target (98%) by the end of each allotment period (day, week, and window such as five hours), not on a fixed line during it.** (Under review with the owner; revisit after AITOP gives live measures.) When an agent falls behind, route it work at once; when no worker can take it, the supervisor fills in. **An agent whose cost cannot be tracked accurately through an API (a flat subscription read only from a plan page or a percentage) must be maxed out within each of its terms (rollover periods), or its true value and potential cannot be known.** Track each term's reset; a drop in its reading is a reset, never negative spend; allowance unused at a reset is value lost. Work dispatched to meet the rule still needs an objective and acceptance criteria.
 
 Scripts write the records; the model reads only a short summary. Fields and figures are in [Agent job logs](references/agent-job-logs.md).
 
