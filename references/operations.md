@@ -41,6 +41,12 @@ A new agent (a coder, reviewer or auditor) is enrolled before it gets project wo
 - Rotate the roles every epoch (default weekly), at planning time: each agent moves to the next role in the cycle and skips a role it cannot do (no image input, no tool use). Keep the rotation table in the planning repo (for example `agents/roles.md`, epoch × agent → role).
 - Record the role on every run in the run ledger, so results compare per model per role. After a full cycle, the evidence shows where each model gives its best value; the owner may then pin roles.
 
+## Sequences and automated reviews
+
+- Dispatch in sequences, not one task per heartbeat. Keep a queue of a few briefed tasks per agent; when a run ends, start that agent's next task at once, within its weekly cap, its even pace line and any deposit budget. A scheduled heartbeat that dispatches one task at a time leaves agents idle between beats and through the night.
+- Trigger reviews from the same event. A finished run goes onto a review queue; a reviewer takes one at a time (respecting one heavy test run per machine): formatter, linter and tests on the merged tree, an undo check that compiles, the design rules, then the verdict in the run ledger and a landing or a return. Only what the reviewer cannot decide goes to the orchestrator.
+- The heartbeat then plans, refills queues and handles exceptions. Measure busy share per agent (busy time over the window) and the gap from one run's end to the next start; a gap near the heartbeat interval means dispatch is still clock-driven.
+
 ## Agent CLIs: update and pin
 
 Once a day (first task of the day, and from each dispatch wrapper for its own agent), one script checks every agent's CLI for a newer stable release. It costs no model tokens.
