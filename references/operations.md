@@ -35,6 +35,12 @@ A new agent (a coder, reviewer or auditor) is enrolled before it gets project wo
 4. **Accounting.** Add the agent to every report, scorecard, brief and utilization target. Add a test that the brief shows it. Update the runner's memory.
 5. **Trial.** Give it one small, well-specified task with an undo check, reviewed by the orchestrator. Log each failure and fix its root cause in the wrapper or briefs. A passed trial lands with credit; only then does the agent join the heartbeat's dispatch order.
 
+## Roles and weekly rotation
+
+- Any enrolled agent may hold any working role it can do (coder, auditor or reviewer, tester, UI or docs checker), never orchestrator. One orchestrator assigns and reviews all work.
+- Rotate the roles every epoch (default weekly), at planning time: each agent moves to the next role in the cycle and skips a role it cannot do (no image input, no tool use). Keep the rotation table in the planning repo (for example `agents/roles.md`, epoch × agent → role).
+- Record the role on every run in the run ledger, so results compare per model per role. After a full cycle, the evidence shows where each model gives its best value; the owner may then pin roles.
+
 ## Agent CLIs: update and pin
 
 Once a day (first task of the day, and from each dispatch wrapper for its own agent), one script checks every agent's CLI for a newer stable release. It costs no model tokens.
