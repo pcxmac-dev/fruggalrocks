@@ -41,6 +41,23 @@ A new agent (a coder, reviewer or auditor) is enrolled before it gets project wo
 - Rotate the roles every epoch (default weekly), at planning time: each agent moves to the next role in the cycle and skips a role it cannot do (no image input, no tool use). Keep the rotation table in the planning repo (for example `agents/roles.md`, epoch × agent → role).
 - Record the role on every run in the run ledger, so results compare per model per role. After a full cycle, the evidence shows where each model gives its best value; the owner may then pin roles.
 
+## Profiling and tuning models
+
+Two goals, kept apart and measured on the same grid (model × role × prompt type × prompt size):
+
+- **Profiling: grade each model per role, so agents rotate into their best fit.** Keep one calibration suite per working role, each with its own grader:
+  - coder: tests pass;
+  - reviewer or auditor: planted defects found, false alarms counted;
+  - tester: new tests fail on a seeded defect and pass on its fix;
+  - UI or docs checker: output matches a checklist.
+  Grade each model per role, from the suites and from the run ledger's real work. Route each kind of task to the best-graded available agent for its role, inside the weekly rotation, and re-grade every epoch. Suites must separate models: if every model scores near 100% on a tier, that tier is miscalibrated and must be rebuilt before it is used.
+- **Tuning: find the most reliable and accurate prompts, and what makes runs fail.**
+  - Sweep the prompt type (a short instruction, a detailed spec, a spec with examples, a step-by-step checklist, with or without the test shown) and the prompt size (the brief plus the context, in steps up to the model's own context window, never past it) per model and role.
+  - Score each cell on first-try pass rate (accuracy) and on its spread over repeated runs (reliability).
+  - Tag every failed attempt with a failure kind (CLI, provider or rate limit, timeout, edit format, grader, test command, a fix that survives its undo check). Join the tags with the prompt type, size, model and role, and keep a ranked list of what predicts failure.
+  - Make the best cell the default prompt for that model and role at dispatch, and re-check it every epoch.
+- Save the tuning state even when a pass stops early (a cap, a stop, a timeout). Pool results across harness versions that do not change the measurement. Run the sweeps on free or cheap models first, inside the spend cap.
+
 ## Sequences and automated reviews
 
 - Dispatch in sequences, not one task per heartbeat. Keep a queue of a few briefed tasks per agent; when a run ends, start that agent's next task at once, within its weekly cap, its even pace line and any deposit budget. A scheduled heartbeat that dispatches one task at a time leaves agents idle between beats and through the night.
