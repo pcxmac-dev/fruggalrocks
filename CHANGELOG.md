@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1.33 (2026-12-25)
+
+- The third rule of troubleshooting: efficiency is paramount and consistency is the truth. What is consistent is left
+  alone; what is false or inconsistent is tested with everything related to it, and validated.
+- All testing has a hypothesis, a scope and a limit, written down before it starts. A unit test says its reason.
+
 ## 1.0.1.32 (2026-12-25)
 
 - The second rule of troubleshooting: a problem is reduced to its simplest provable form, with as many variables as

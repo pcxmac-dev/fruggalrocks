@@ -23,6 +23,23 @@ Then test the scope and the limits, before and after the repair:
 - **Back to the whole:** put the removed variables back and run the original task again, at least twice. A solution that holds only for the simplest form is not a solution.
 - Write down the range that was tested. Outside it, the solution is not verified.
 
+## Rule three: efficiency is paramount, consistency is the truth
+
+Spend the effort where the results disagree. What gives the same result each time stands; what is proven false or inconsistent is examined, and then completely.
+
+- **Consistent: leave it.** Don't test again what was shown, under the same conditions, and nothing contradicts. Start with the smallest check that can show a disagreement: after one failure in a long run, repeat the one test that failed, not the whole run.
+- **Inconsistent or false: test everything related.** One result that disagrees puts its neighbors in doubt too: what shares its code, data, names, files, machine or time. List them, and verify each.
+- **Validate.** Verification asks whether it does what was written down, validation whether that is what is needed in real use. Consistency is only established when both agree, again and again, by more than one way of looking where that is possible.
+- **Every test has a hypothesis.** This holds for all testing, not only for troubleshooting. Write one sentence that can be proved wrong, and what the test will show if it is right and if it is wrong. A test whose result would change nothing is not run.
+- **A unit test too.** It exists for a reason: its name or its first comment says what it claims and what would break it ("T9 stands before T10, because the figure is compared as a number"). Undo the code it guards, and it must fail; one that can't fail proves nothing. A test without a reason is given one or removed.
+- **Every test has a scope and a limit.** Say before it starts what is examined and what is not, how many runs, how long, and what ends it. At the limit, stop and report what is known. More is a new decision with a new hypothesis.
+
+    hypothesis:   one sentence that can be proved wrong
+    expected:     the result if it is right / if it is wrong
+    scope:        what is examined, and what is left out
+    limit:        runs, time or cost, and what ends it early
+    result:       N of M, consistent or not, and what follows
+
 ## The method
 
 1. **Observe.** Write down what happened, not what it means: the exact command, input, version, folder, time, exit code and the first wrong line. Save the logs before a retry or a cleanup removes them.
@@ -54,6 +71,8 @@ A procedure that destroys data, sends something to others, spends money or bring
     reproduced:   N of M, with the procedure
     simplest:     the smallest procedure that shows it, and the variables that were ruled out
     theory:       one sentence that can be proved wrong
+    scope, limit: what the test examines, and when it ends
+    related:      the neighbors that were verified, with N of M each
     prediction:   what the test will show if it is right
     proof:        result with X, result without X, runs of each
     repair:       change, and the test that fails without it
