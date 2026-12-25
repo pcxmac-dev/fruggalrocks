@@ -1,0 +1,64 @@
+# Troubleshooting
+
+Load this when a run, tool, agent or program does something nobody expected.
+
+## Rule one: reproduce it
+
+Every error and every behavior must be reproducible before anybody explains or repairs it. Run the same task or procedure at least twice more under the same conditions and see whether the behavior returns. One sighting is an observation, not a cause.
+
+## The method
+
+1. **Observe.** Write down what happened, not what it means: the exact command, input, version, folder, time, exit code and the first wrong line. Save the logs before a retry or a cleanup removes them.
+2. **Reproduce.** Repeat with the same input, starting code, settings and versions, in a throwaway copy, at least twice. Count: "3 of 3", "1 of 5". Record more than the first time (every tool call, the program's own log), as long as that doesn't change the conditions. Say so if it might.
+3. **Theorize after two or more observations.** Look for what the failures share and what the successes lack. State one theory that could be wrong: "it fails because X; without X it works; with X alone it fails".
+4. **Prove it with a procedure.** Predict the result, then change X and nothing else. Run it both ways, at least twice each: with X it fails, without X it works. A prediction that fails ends the theory; go back to step 3 and keep the failed theory in the record.
+5. **Repair the cause.** Then run the procedure of step 2 again, at least twice: the error is gone. Take the repair back: the error returns. Keep a test that does this by itself.
+6. **Record.** Observation, counts, theory, procedure, result, repair, and how to notice it next time.
+
+An error that returns only sometimes needs more repeats, not less care: compare rates. If it failed in 1 of 5 runs, two clean runs after a repair prove nothing; plan enough runs that luck is an unlikely explanation.
+
+## When it does not return
+
+- Say "not reproduced, seen N of M times". Never "fixed", and never a cause as if it were known.
+- List what differed from the first time: load, time of day, versions, a cache, a file left over, the network, another run beside it.
+- Leave better recording in place for the next sighting, and keep the entry open.
+
+## Don't repeat these
+
+A procedure that destroys data, sends something to others, spends money or brings the computer down is not repeated on the real thing. Rebuild it on a copy with test data and a limit, or prove the theory from the records, and say that it was not reproduced.
+
+## The record
+
+    id:           stable ID, linked from the task
+    observed:     what, when, where (command, version, input)
+    expected:     what should have happened
+    reproduced:   N of M, with the procedure
+    theory:       one sentence that can be proved wrong
+    prediction:   what the test will show if it is right
+    proof:        result with X, result without X, runs of each
+    repair:       change, and the test that fails without it
+    state:        observed | reproduced | proved | repaired | not reproduced
+
+Only `proved` may be called a cause, and only `repaired` may be called fixed.
+
+## Where to look first
+
+| Seen | Look at | A usual cause |
+| --- | --- | --- |
+| An agent ends "successfully" without a report | its own log and its list of refused actions | it needed a permission that nobody was there to give |
+| An agent is silent for minutes | time of the last output, the provider's status, a second run | the service, not the task |
+| Success is reported, but nothing ran | the exit code of the command itself, not of the wrapper or the last pipe | a wrapper hides the failure |
+| Tests pass on code that should fail | which build was tested | an old build in a shared target folder |
+| "Invalid metadata", or a build fails in code nobody touched | build files written at the last crash | a damaged cache: build in a clean folder |
+| Files are empty or all zeros after a crash | files written in the last minutes | writes that never reached the disk; compare with a copy or the version history |
+| A run is recorded as working, but no process exists | starts without an end in the ledger | the computer or the program around it ended |
+| It works for one agent and not for another | environment, folders, rights, versions of both | a sandbox or a variable |
+| Results change from run to run | load, order of tests, shared files, time limits | tests that share something |
+
+## After a crash
+
+1. Start nothing. Save logs, and note the time of the last write.
+2. Check what holds the truth first: repositories, the ledger, queues, databases. Look for blank files from the last minutes.
+3. List every start without an end. For each: is its work there, is it committed, can it go on? Then continue it, close it, or put it back, and record which.
+4. Look for half-done changes of tools that edit and restore files, such as undo checks.
+5. Restart with less load until the cause is known.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1.31 (2026-12-25)
+
+- A troubleshooting guide. Every error is reproduced at least twice before it is explained, a theory comes after two or
+  more observations, and a procedure proves it. With a form for the record, a table of usual causes, and what to do
+  after a crash.
+
 ## 1.0.1.30 (2026-12-25)
 
 - The version rules are strict. A released number is never carried by changed code, every landing raises REVISION, the
