@@ -61,18 +61,29 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 
 ## Versions
 
-- Every module uses MAJOR.MINOR.SUB.REVISION.
-- 1.0 means fully functional. A new major may be completely different code.
-- A minor marks an intersection: a state another module depends on.
-- An even SUB is correct, stable and releasable. An odd SUB is development (alpha or beta).
+- Every module uses MAJOR.MINOR.SUB.REVISION:
+
+  | Part | Raised for | Example |
+  |---|---|---|
+  | MAJOR | possibly completely different code; 1.0 means fully functional | 1.5.0 to 2.0.0a |
+  | MINOR | a new stage or a major feature release | 1.0.4a to 1.1.0b, 1.1.6b to 1.2.0 |
+  | SUB | fixes and minor features, as a release or an update | 1.2.0 to 1.2.2 |
+  | REVISION | fixes alone | 1.0.3.1a to 1.0.3.2a |
+
+- MINOR has rules of its own:
+  - x.0 is always an alpha (`a`) and x.1 always a beta (`b`). x.2 and above are major feature releases and have no letter. The letter follows the number; nobody chooses it.
+  - From x.1 on, each change of MINOR is a release candidate. It gets installers; an x.0, a change of SUB or REVISION and a development build get none.
+  - It starts with SUB 0, a changelog section that says what is new since the last MINOR, and the full checks on every system it supports. It may skip numbers (1.1 to 1.5).
+  - Every application of the project is built and installed with it where its owner uses it.
+  - It marks an intersection: a state that another module may depend on.
+- An even SUB is correct, stable and releasable. An odd SUB is development.
 - The label marks eligibility only. A version is ready for release when its linked checks pass and its acceptance owner has accepted it.
-- REVISION is the build number. Example: 1.0.0.<build> is the first public release.
 - These rules are strict. No agent, reviewer or deadline waives them; only the owner does, per case, and the plan records it:
   1. A released number belongs to the released code alone. The first change after a release opens the next odd SUB (1.0.0 to 1.0.1.1) before or with that change. No changed build ever shows a released number.
-  2. Every landing on the main line raises REVISION by one, in the landing itself. Two different builds never share a number, and a number is never lowered or reused.
+  2. Every landing on the main line raises the number, in the landing itself: fixes alone raise REVISION by one, a feature opens the next odd SUB with REVISION 1 (1.0.1.9 to 1.0.3.1). Two different builds never share a number, and a number is never lowered or reused.
   3. Whoever lands raises the number. Coders leave it alone, so that parallel work doesn't collide.
   4. A release moves to the next even SUB, or to a higher MINOR or MAJOR with SUB 0. It has a changelog section and a tag with that number, and the tagged code does not change afterwards.
-  5. The number stands in one place in the source. Everything that shows it (`--version`, packages, protocols, documents) takes it from there, in full: all four parts, and `a` or `b` behind them for an alpha or beta. Where a tool allows three numbers only, REVISION goes behind the stage: 1.0.1.8a is `1.0.1-alpha.8` for Cargo.
+  5. The number stands in one place in the source. Everything that shows it (`--version`, packages, protocols, documents) takes it from there, in full: all four parts, and `a` or `b` behind them for an alpha or beta. Where a tool allows three numbers only, REVISION goes behind a word for the stage: for Cargo 1.0.1.8a is `1.0.1-alpha.8`, 1.1.1.8b is `1.1.1-beta.8` and 1.2.1.8 is `1.2.1-dev.8`.
   6. At each new MAJOR, MINOR and release, build and install every application of the project where its owner uses it, and check that the installed program shows the new number.
   7. A landing, publication or installation that fails the version check is refused, not noted. Run the check by script, not by memory: compare the number with that of the last landing and of the last tag.
 - Release only releasable code: 1.0 or later, with an even SUB. Keep everything below 1.0 private, even code that is a priority. Where the owner wants development in public, it stands on a `dev` branch with its odd SUB, and the main branch holds the current release.

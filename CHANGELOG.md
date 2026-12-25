@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3.1a (2026-12-25)
+
+- Versions: the letter follows MINOR (x.0 alpha, x.1 beta, x.2 and above feature releases without a letter), SUB carries
+  fixes and minor features, REVISION fixes alone. Installers are made for release candidates only.
+
 ## 1.0.1.33 (2026-12-25)
 
 - The third rule of troubleshooting: efficiency is paramount and consistency is the truth. What is consistent is left
