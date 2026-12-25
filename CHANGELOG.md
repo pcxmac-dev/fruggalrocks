@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1.30 (2026-12-25)
+
+- The version rules are strict. A released number is never carried by changed code, every landing raises REVISION, the
+  number stands in one place and is shown in full, and a landing, publication or installation that breaks this is
+  refused. A script checks it.
+- This skill follows them too: the work after 1.0.0.29 is 1.0.1.30, a development build.
+
 ## 1.0.0.29 (2026-12-19)
 
 - Models are graded for each role, so that each gets the work it fits best. Prompt type and size are tuned for accuracy

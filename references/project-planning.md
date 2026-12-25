@@ -67,7 +67,15 @@ O1 can itself sit under O3, “Users can migrate a workspace.” In the review o
 - An even SUB is correct, stable and releasable. An odd SUB is development (alpha or beta).
 - The label marks eligibility only. A version is ready for release when its linked checks pass and its acceptance owner has accepted it.
 - REVISION is the build number. Example: 1.0.0.<build> is the first public release.
-- Publish only releasable code: 1.0 or later, with an even SUB. Keep everything below that private, even code that is a priority.
+- These rules are strict. No agent, reviewer or deadline waives them; only the owner does, per case, and the plan records it:
+  1. A released number belongs to the released code alone. The first change after a release opens the next odd SUB (1.0.0 to 1.0.1.1) before or with that change. No changed build ever shows a released number.
+  2. Every landing on the main line raises REVISION by one, in the landing itself. Two different builds never share a number, and a number is never lowered or reused.
+  3. Whoever lands raises the number. Coders leave it alone, so that parallel work doesn't collide.
+  4. A release moves to the next even SUB, or to a higher MINOR or MAJOR with SUB 0. It has a changelog section and a tag with that number, and the tagged code does not change afterwards.
+  5. The number stands in one place in the source. Everything that shows it (`--version`, packages, protocols, documents) takes it from there, in full: all four parts, and `a` or `b` behind them for an alpha or beta. Where a tool allows three numbers only, REVISION goes behind the stage: 1.0.1.8a is `1.0.1-alpha.8` for Cargo.
+  6. At each new MAJOR, MINOR and release, build and install every application of the project where its owner uses it, and check that the installed program shows the new number.
+  7. A landing, publication or installation that fails the version check is refused, not noted. Run the check by script, not by memory: compare the number with that of the last landing and of the last tag.
+- Release only releasable code: 1.0 or later, with an even SUB. Keep everything below 1.0 private, even code that is a priority. Where the owner wants development in public, it stands on a `dev` branch with its odd SUB, and the main branch holds the current release.
 - Put a release's required dependencies alongside it. Optional plug-ins stay private until each reaches its own 1.0.
 
 ## The forest plot
