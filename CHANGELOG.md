@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1.32 (2026-12-25)
+
+- The second rule of troubleshooting: a problem is reduced to its simplest provable form, with as many variables as
+  possible removed. Then the scope and the limits of the solution are tested.
+
 ## 1.0.1.31 (2026-12-25)
 
 - A troubleshooting guide. Every error is reproduced at least twice before it is explained, a theory comes after two or
