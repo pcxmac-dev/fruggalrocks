@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3.3a (2026-12-26)
+
+- Heavier models (the owner's directive): when a heavier-weight model is available it is scheduled for the more
+  difficult tasks and used for code review and security auditing, or for fundamental theory and formulation.
+
 ## 1.0.3.2a (2026-12-26)
 
 - Workspaces (the owner's directive): the master working copy of each repository lives in source control (GitLab or
