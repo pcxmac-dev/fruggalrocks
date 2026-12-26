@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3.2a (2026-12-26)
+
+- Workspaces (the owner's directive): the master working copy of each repository lives in source control (GitLab or
+  another git server); new work fetches and resets a free copy from a fixed set per repository; a copy is checked for
+  proper configuration before it is handed to an agent.
+
 ## 1.0.3.1a (2026-12-25)
 
 - Versions: the letter follows MINOR (x.0 alpha, x.1 beta, x.2 and above feature releases without a letter), SUB carries

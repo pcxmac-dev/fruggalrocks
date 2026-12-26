@@ -50,6 +50,7 @@ Who does what. When things run and what each register holds are in [Cadence and 
   The orchestrator merges the views into one set of questions and proposals.
 - **Reviewer.** An agent other than the coder reviews each change against its spec and tests before it lands.
 - **Worker.** Takes a brief, does only that, and reports back for verification. Uses its own allotment to the same standard.
+- **Workspaces.** The master working copy of every repository on a local machine lives in source control (GitLab or another git server), not in a folder that agents edit. New work never starts from a leftover tree: keep a fixed set of work copies per repository and, for each new task, fetch from the master and reset a free copy to the task's base on a new branch. Before handing a copy to an agent, check that it is properly configured: the right remote and base commit, a clean tree, the task's branch, the user identity and hooks, the build folder and tools the brief names, and no secrets. An agent that finds its copy misconfigured stops and reports it instead of repairing it.
 
 ## Agent utilization
 
