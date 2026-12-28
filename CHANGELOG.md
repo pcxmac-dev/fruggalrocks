@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3.4a (2026-12-27)
+
+- Full use, best quality, by the target (the owner's rule): the orchestrator uses the hardware and the AI resources
+  fully for the best quality of code; each provider's target is the latest time. The choice of model and effort comes
+  from a database of measured value, so every available model is benchmarked.
+
 ## 1.0.3.3a (2026-12-26)
 
 - Heavier models (the owner's directive): when a heavier-weight model is available it is scheduled for the more
