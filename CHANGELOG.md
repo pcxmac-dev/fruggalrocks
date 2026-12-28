@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3.5a (2026-12-27)
+
+- Not finished until every function is defined (the owner's rule): limits, scope, arguments, behavior and outputs of each
+  function, then the requirements; every incomplete function is asked about until nothing is open.
+
 ## 1.0.3.4a (2026-12-27)
 
 - Full use, best quality, by the target (the owner's rule): the orchestrator uses the hardware and the AI resources
