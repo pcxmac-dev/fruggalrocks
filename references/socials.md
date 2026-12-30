@@ -18,6 +18,8 @@ For every post that counts, read:
 - everything the same author wrote further down, and their later posts on the subject;
 - the replies that add something: a time, a time zone, a plan or region, "it arrived" or "not here yet", a correction.
 
+Take at most ten messages of a thread, those that say most, and read none for news that needs no more: threads are what costs quota.
+
 Then say what the thread adds. Work out words such as "tomorrow" or "by 4pm" from the time and time zone of the post, and say that you did.
 
 ## Keep fact and hint apart
@@ -41,7 +43,9 @@ One entry for each piece of news, once: provider, kind, account, time in UTC and
 
 ## How often, and who
 
-Look for resets at every heartbeat, day and night, on a schedule that does not end with a session. Look for the rest in the same run. Write down each run, also one that found nothing or failed.
+Run the role as a persistent task: `P` and a number, for example P1, the equivalent of a cron job. A server of the project starts it, not a chat session, and goes on with it after a restart. One pass takes a few minutes, every hour or half hour, and then ends.
+
+A pass looks at the timelines since the last pass that read each account. What counts becomes an event in a database, once, by the number of its post. Rules say for each kind of event whether and when its thread is read. Check a post before keeping it: the account is on the list, and the time fits. Write down each pass, also one that found nothing or failed, with the accounts it could not read. Measure what a pass costs and set the interval so that the agent's quota lasts its term.
 
 Give the role to an agent that can search the network itself, for example Grok for X. Where it cannot read an account, use a public tracker or the provider's own news page, and name that source. A second source confirms news that would change a target or spend money.
 

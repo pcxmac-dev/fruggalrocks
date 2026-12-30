@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3.8a (2026-12-29)
+
+- Persistent tasks have the prefix P and are kept by a server, not by a chat session; the Socials Runner is one, keeps
+  events in a database and reads at most ten messages of a thread (the owner's directives).
+
 ## 1.0.3.7a (2026-12-29)
 
 - A new role, the Socials Runner (the owner's directive): it reads the providers' official accounts and their threads for
