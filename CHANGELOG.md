@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3.7a (2026-12-29)
+
+- A new role, the Socials Runner (the owner's directive): it reads the providers' official accounts and their threads for
+  quota resets, new models and announcements, and hands on what changes the work (`references/socials.md`).
+
+## 1.0.3.6a (2026-12-28)
+
+- Every application has a `THEORY.md` (the owner's rule): title page with the last update, revision history, table of
+  contents, and for each subsystem its theory and its math, which is tested (`references/theory.md`).
+
 ## 1.0.3.5a (2026-12-27)
 
 - Not finished until every function is defined (the owner's rule): limits, scope, arguments, behavior and outputs of each
